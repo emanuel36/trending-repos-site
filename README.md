@@ -20,7 +20,8 @@ it every day on free GitHub services, so it does not depend on that machine bein
 - **Summary fields:** what it is, who it is for, alternatives, maturity and, when the README is
   not in Portuguese or English, the language it was translated from.
 - **Header:** how many repos are shown, how many came from each source, which source failed on
-  the day of the latest update and how many repos are still waiting for a summary.
+  the day of the latest update, how many repos are still waiting for a summary, and the date
+  and time of the latest update (São Paulo time).
 - **Failure banner:** when the last run failed, the page says on which day and why.
 - **Stale banner:** when the site has not updated for more than 30 hours, the page says
   since which day.

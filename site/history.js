@@ -87,3 +87,12 @@ export function failedSources(feed) {
   const written = typeof feed.generated_at === "string" ? feed.generated_at.slice(0, 10) : null;
   return latest && written && latest.date === written ? latest.failed || [] : [];
 }
+
+/**
+ * The day and time of the last write as "DD/MM às HH:MM", read from `generated_at` as written
+ * (São Paulo time), so every visitor sees the job's clock; null when it is missing or unreadable.
+ */
+export function updatedAt(feed) {
+  const m = /^\d{4}-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(feed.generated_at ?? "");
+  return m ? `${m[2]}/${m[1]} às ${m[3]}:${m[4]}` : null;
+}

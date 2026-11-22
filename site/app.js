@@ -1,5 +1,5 @@
 import {
-  failedSources, load, localDate, save, select, staleSince, storage,
+  failedSources, load, localDate, save, select, staleSince, storage, updatedAt,
 } from "./history.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g,
@@ -75,6 +75,8 @@ function renderHeader(feed, shown) {
   failedSources(feed).forEach((f) => parts.push(
     `<span class="bad">${esc(SOURCE[f.source] || f.source)} falhou</span>`));
   if ((feed.pending || []).length > 0) parts.push(`${feed.pending.length} aguardando resumo`);
+  const updated = updatedAt(feed);
+  if (updated) parts.push(esc(`atualizado ${updated}`));
   set("sub", parts.join(" · "));
   const banners = [];
   const since = staleSince(feed, new Date());

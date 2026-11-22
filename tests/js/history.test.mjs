@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import {
-  KEY, PAST, failedSources, load, localDate, save, select, staleSince, storage,
+  KEY, PAST, failedSources, load, localDate, save, select, staleSince, storage, updatedAt,
 } from "../../site/history.js";
 
 const repo = (name) => ({name});
@@ -158,4 +158,14 @@ test("failedSources is empty without generated_at or days", () => {
   assert.deepEqual(failedSources({generated_at: null, days}), []);
   assert.deepEqual(failedSources({generated_at: "2026-11-11T06:00:00-03:00", days: []}), []);
   assert.deepEqual(failedSources({}), []);
+});
+
+test("updatedAt reads the day and time of the last write as written", () => {
+  assert.equal(updatedAt({generated_at: "2026-11-22T06:23:41.512-03:00"}), "22/11 às 06:23");
+});
+
+test("updatedAt is null without a readable generated_at", () => {
+  assert.equal(updatedAt({generated_at: null}), null);
+  assert.equal(updatedAt({generated_at: "ontem"}), null);
+  assert.equal(updatedAt({}), null);
 });
